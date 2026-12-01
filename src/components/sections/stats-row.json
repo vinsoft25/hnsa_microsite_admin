@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_sections_stats_rows",
+  "info": {
+    "displayName": "Stats Row",
+    "description": "Up to 4 highlight statistics"
+  },
+  "options": {},
+  "attributes": {
+    "heading": { "type": "string" },
+    "stat_1_value": { "type": "string" },
+    "stat_1_label": { "type": "string" },
+    "stat_2_value": { "type": "string" },
+    "stat_2_label": { "type": "string" },
+    "stat_3_value": { "type": "string" },
+    "stat_3_label": { "type": "string" },
+    "stat_4_value": { "type": "string" },
+    "stat_4_label": { "type": "string" }
+  }
+}

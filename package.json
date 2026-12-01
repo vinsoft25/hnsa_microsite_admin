@@ -1,8 +1,8 @@
 {
-  "name": "school-management",
-  "version": "0.1.0",
+  "name": "vaw-microsite-backend",
+  "version": "1.0.0",
   "private": true,
-  "description": "A Strapi application",
+  "description": "VAW Microsite — HomeNet South Asia | Strapi CMS Backend",
   "scripts": {
     "build": "strapi build",
     "console": "strapi console",

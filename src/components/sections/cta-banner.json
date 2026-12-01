@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_sections_cta_banners",
+  "info": {
+    "displayName": "CTA Banner",
+    "description": "Call to action banner with button"
+  },
+  "options": {},
+  "attributes": {
+    "heading": { "type": "string", "required": true },
+    "description": { "type": "text" },
+    "button_label": { "type": "string" },
+    "button_url": { "type": "string" }
+  }
+}

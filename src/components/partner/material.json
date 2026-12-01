@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_partner_materials",
+  "info": {
+    "displayName": "Material",
+    "description": "Downloadable material for a partner"
+  },
+  "options": {},
+  "attributes": {
+    "title": { "type": "string" },
+    "type": {
+      "type": "enumeration",
+      "enum": ["training_manual", "awareness_poster", "leaflet", "case_study", "other"]
+    },
+    "language": { "type": "string" },
+    "file": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["files"]
+    }
+  }
+}

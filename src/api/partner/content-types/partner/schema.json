@@ -1,0 +1,62 @@
+{
+  "kind": "collectionType",
+  "collectionName": "partners",
+  "info": {
+    "singularName": "partner",
+    "pluralName": "partners",
+    "displayName": "Partner",
+    "description": "Partner organisations — India and Nepal"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name",
+      "required": true
+    },
+    "country": {
+      "type": "enumeration",
+      "enum": ["India", "Nepal"],
+      "required": true
+    },
+    "location": {
+      "type": "string",
+      "required": true
+    },
+    "summary": {
+      "type": "text"
+    },
+    "context": {
+      "type": "richtext"
+    },
+    "approach": {
+      "type": "richtext"
+    },
+    "what_changed": {
+      "type": "richtext"
+    },
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "materials": {
+      "type": "component",
+      "repeatable": true,
+      "component": "partner.material"
+    },
+    "stories": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::story.story",
+      "mappedBy": "partner"
+    }
+  }
+}

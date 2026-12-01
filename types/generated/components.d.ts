@@ -1,0 +1,91 @@
+import type { Schema, Struct } from '@strapi/strapi';
+
+export interface PartnerMaterial extends Struct.ComponentSchema {
+  collectionName: 'components_partner_materials';
+  info: {
+    description: 'Downloadable material for a partner';
+    displayName: 'Material';
+  };
+  attributes: {
+    file: Schema.Attribute.Media<'files'>;
+    language: Schema.Attribute.String;
+    title: Schema.Attribute.String;
+    type: Schema.Attribute.Enumeration<
+      ['training_manual', 'awareness_poster', 'leaflet', 'case_study', 'other']
+    >;
+  };
+}
+
+export interface SectionsCtaBanner extends Struct.ComponentSchema {
+  collectionName: 'components_sections_cta_banners';
+  info: {
+    description: 'Call to action banner with button';
+    displayName: 'CTA Banner';
+  };
+  attributes: {
+    button_label: Schema.Attribute.String;
+    button_url: Schema.Attribute.String;
+    description: Schema.Attribute.Text;
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SectionsHero extends Struct.ComponentSchema {
+  collectionName: 'components_sections_heroes';
+  info: {
+    description: 'Hero banner with title, subtitle, quote and CTA';
+    displayName: 'Hero Section';
+  };
+  attributes: {
+    cta_label: Schema.Attribute.String;
+    cta_url: Schema.Attribute.String;
+    image: Schema.Attribute.Media<'images'>;
+    quote: Schema.Attribute.Text;
+    quote_author: Schema.Attribute.String;
+    subtitle: Schema.Attribute.Text;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SectionsRichText extends Struct.ComponentSchema {
+  collectionName: 'components_sections_rich_texts';
+  info: {
+    description: 'Heading and rich text content block';
+    displayName: 'Rich Text Section';
+  };
+  attributes: {
+    body: Schema.Attribute.RichText;
+    heading: Schema.Attribute.String;
+  };
+}
+
+export interface SectionsStatsRow extends Struct.ComponentSchema {
+  collectionName: 'components_sections_stats_rows';
+  info: {
+    description: 'Up to 4 highlight statistics';
+    displayName: 'Stats Row';
+  };
+  attributes: {
+    heading: Schema.Attribute.String;
+    stat_1_label: Schema.Attribute.String;
+    stat_1_value: Schema.Attribute.String;
+    stat_2_label: Schema.Attribute.String;
+    stat_2_value: Schema.Attribute.String;
+    stat_3_label: Schema.Attribute.String;
+    stat_3_value: Schema.Attribute.String;
+    stat_4_label: Schema.Attribute.String;
+    stat_4_value: Schema.Attribute.String;
+  };
+}
+
+declare module '@strapi/strapi' {
+  export namespace Public {
+    export interface ComponentSchemas {
+      'partner.material': PartnerMaterial;
+      'sections.cta-banner': SectionsCtaBanner;
+      'sections.hero': SectionsHero;
+      'sections.rich-text': SectionsRichText;
+      'sections.stats-row': SectionsStatsRow;
+    }
+  }
+}

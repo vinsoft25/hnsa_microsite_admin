@@ -1,0 +1,34 @@
+{
+  "kind": "collectionType",
+  "collectionName": "findings",
+  "info": {
+    "singularName": "finding",
+    "pluralName": "findings",
+    "displayName": "Finding",
+    "description": "Pathway findings — Awareness to Safety & Agency"
+  },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "pathway_stage": {
+      "type": "enumeration",
+      "enum": ["awareness", "confidence", "reporting", "access_to_services", "safety_agency"],
+      "required": true
+    },
+    "indicator_label": { "type": "string" },
+    "percentage": { "type": "decimal" },
+    "sample_note": { "type": "text" },
+    "quote": { "type": "text" },
+    "quote_location": { "type": "string" },
+    "enabling_factors": { "type": "richtext" },
+    "blocking_factors": { "type": "richtext" },
+    "country": {
+      "type": "enumeration",
+      "enum": ["India", "Nepal", "Both"],
+      "default": "Both"
+    },
+    "location_data": {
+      "type": "json"
+    }
+  }
+}

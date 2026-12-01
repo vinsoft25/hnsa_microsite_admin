@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_sections_heroes",
+  "info": {
+    "displayName": "Hero Section",
+    "description": "Hero banner with title, subtitle, quote and CTA"
+  },
+  "options": {},
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "subtitle": { "type": "text" },
+    "quote": { "type": "text" },
+    "quote_author": { "type": "string" },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "cta_label": { "type": "string" },
+    "cta_url": { "type": "string" }
+  }
+}
