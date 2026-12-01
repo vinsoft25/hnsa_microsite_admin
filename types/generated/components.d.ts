@@ -1,5 +1,30 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface NavigationMenuItem extends Struct.ComponentSchema {
+  collectionName: 'components_navigation_menu_items';
+  info: {
+    description: 'Top-level navigation link with optional dropdown children';
+    displayName: 'Menu Item';
+  };
+  attributes: {
+    children: Schema.Attribute.Component<'navigation.sub-link', true>;
+    href: Schema.Attribute.String & Schema.Attribute.Required;
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface NavigationSubLink extends Struct.ComponentSchema {
+  collectionName: 'components_navigation_sub_links';
+  info: {
+    description: 'Dropdown child link inside a menu item';
+    displayName: 'Sub Link';
+  };
+  attributes: {
+    href: Schema.Attribute.String & Schema.Attribute.Required;
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface PartnerMaterial extends Struct.ComponentSchema {
   collectionName: 'components_partner_materials';
   info: {
@@ -81,6 +106,8 @@ export interface SectionsStatsRow extends Struct.ComponentSchema {
 declare module '@strapi/strapi' {
   export namespace Public {
     export interface ComponentSchemas {
+      'navigation.menu-item': NavigationMenuItem;
+      'navigation.sub-link': NavigationSubLink;
       'partner.material': PartnerMaterial;
       'sections.cta-banner': SectionsCtaBanner;
       'sections.hero': SectionsHero;

@@ -633,7 +633,7 @@ export interface ApiFindingFinding extends Struct.CollectionTypeSchema {
 export interface ApiGlobalSettingGlobalSetting extends Struct.SingleTypeSchema {
   collectionName: 'global_settings';
   info: {
-    description: 'Site-wide banner, footer and branding settings';
+    description: 'Site-wide navigation menu, logo, banner, footer and branding settings';
     displayName: 'Global Settings';
     pluralName: 'global-settings';
     singularName: 'global-setting';
@@ -651,15 +651,25 @@ export interface ApiGlobalSettingGlobalSetting extends Struct.SingleTypeSchema {
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     draft_banner_text: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'Draft 1 for HNSA review \u00C2\u00B7 wireframe layout and content only, not the final design \u00C2\u00B7 [brackets] = content to come from partners'>;
+      Schema.Attribute.DefaultTo<'Draft 1 for HNSA review \u00B7 wireframe layout and content only, not the final design \u00B7 [brackets] = content to come from partners'>;
     footer_tagline: Schema.Attribute.Text &
       Schema.Attribute.DefaultTo<"HomeNet South Asia shares evidence from HomeNet South Asia's work with women home-based workers in India and Nepal.">;
+    get_help_label: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Get help'>;
+    get_help_url: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'#get-help'>;
     locale: Schema.Attribute.String;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::global-setting.global-setting'
     >;
+    logo: Schema.Attribute.Media<'images'>;
+    menu_items: Schema.Attribute.Component<'navigation.menu-item', true>;
     publishedAt: Schema.Attribute.DateTime;
+    quick_exit_label: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Quick exit \u00D7'>;
+    quick_exit_url: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'https://www.google.com'>;
     show_draft_banner: Schema.Attribute.Boolean &
       Schema.Attribute.DefaultTo<true>;
     site_name: Schema.Attribute.String &

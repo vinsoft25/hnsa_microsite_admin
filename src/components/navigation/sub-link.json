@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_navigation_sub_links",
+  "info": {
+    "displayName": "Sub Link",
+    "description": "Dropdown child link inside a menu item"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "href": {
+      "type": "string",
+      "required": true
+    }
+  }
+}
