@@ -1,19 +1,39 @@
-{
-  "kind": "collectionType",
-  "collectionName": "what_works",
-  "info": {
-    "singularName": "what-work",
-    "pluralName": "what-works",
-    "displayName": "What Works",
-    "description": "Strategies that made home and work safer across all 7 partners"
-  },
-  "options": { "draftAndPublish": true },
-  "attributes": {
-    "strategy_name": { "type": "string", "required": true },
-    "description": { "type": "text" },
-    "what_it_is": { "type": "text" },
-    "why_it_worked": { "type": "text" },
-    "learn_in_pathways": { "type": "string" },
-    "seen_in_partners": { "type": "text" }
-  }
+﻿{
+    "kind":  "collectionType",
+    "collectionName":  "what_works",
+    "info":  {
+                 "singularName":  "what-work",
+                 "pluralName":  "what-works",
+                 "displayName":  "What Works",
+                 "description":  "Strategies that made home and work safer across all 7 partners"
+             },
+    "options":  {
+                    "draftAndPublish":  true
+                },
+    "attributes":  {
+                       "strategy_name":  {
+                                             "type":  "string",
+                                             "required":  true
+                                         },
+                       "description":  {
+                                           "type":  "text"
+                                       },
+                       "what_it_is":  {
+                                          "type":  "text"
+                                      },
+                       "why_it_worked":  {
+                                             "type":  "text"
+                                         },
+                       "learn_in_pathways":  {
+                                                 "type":  "string"
+                                             },
+                       "seen_in_partners":  {
+                                                "type":  "text"
+                                            }
+                   },
+    "pluginOptions":  {
+                          "i18n":  {
+                                       "localized":  true
+                                   }
+                      }
 }

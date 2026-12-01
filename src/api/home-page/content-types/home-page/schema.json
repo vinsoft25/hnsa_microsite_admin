@@ -1,101 +1,107 @@
-{
-  "kind": "singleType",
-  "collectionName": "home_pages",
-  "info": {
-    "singularName": "home-page",
-    "pluralName": "home-pages",
-    "displayName": "Home Page",
-    "description": "Landing page hero, stats and section headings"
-  },
-  "options": {
-    "draftAndPublish": true
-  },
-  "pluginOptions": {},
-  "attributes": {
-    "hero_title": {
-      "type": "string",
-      "default": "Understanding Safety & Agency among Home-Based Women Workers"
-    },
-    "hero_subtitle": {
-      "type": "text",
-      "default": "What changed for women home-based workers in five locations, how it happened, and what works to make home and work safer."
-    },
-    "hero_quote": {
-      "type": "text",
-      "default": "[Direct quote from a home-based worker]"
-    },
-    "hero_quote_author": {
-      "type": "string",
-      "default": "Home-based worker, [location]"
-    },
-    "hero_image": {
-      "type": "media",
-      "multiple": false,
-      "allowedTypes": ["images"]
-    },
-    "hero_cta_primary_label": {
-      "type": "string",
-      "default": "Explore the findings"
-    },
-    "hero_cta_primary_url": {
-      "type": "string",
-      "default": "/findings"
-    },
-    "hero_cta_secondary_label": {
-      "type": "string",
-      "default": "Download the report"
-    },
-    "hero_cta_secondary_url": {
-      "type": "string",
-      "default": "/stories#full-report"
-    },
-    "stat_locations": {
-      "type": "integer",
-      "default": 5
-    },
-    "stat_partners": {
-      "type": "integer",
-      "default": 7
-    },
-    "stat_countries": {
-      "type": "integer",
-      "default": 2
-    },
-    "stat_women_surveyed": {
-      "type": "integer",
-      "default": 303
-    },
-    "pathways_heading": {
-      "type": "string",
-      "default": "How change happens: Pathways to Change"
-    },
-    "pathways_subheading": {
-      "type": "text",
-      "default": "The data, listen to our digital stories or three-pager, measured against all five outcomes."
-    },
-    "evidence_heading": {
-      "type": "string",
-      "default": "From evidence to action"
-    },
-    "partner_heading": {
-      "type": "string",
-      "default": "Partner approaches"
-    },
-    "partner_subheading": {
-      "type": "text",
-      "default": "Seven partners, five locations. A different way of reaching women at home and at work."
-    },
-    "voices_heading": {
-      "type": "string",
-      "default": "Voices from the field"
-    },
-    "voices_subheading": {
-      "type": "text",
-      "default": "In their own words: women home-based workers on what changed for them, at home and at work."
-    },
-    "who_heading": {
-      "type": "string",
-      "default": "Who is this for?"
-    }
-  }
+﻿{
+    "kind":  "singleType",
+    "collectionName":  "home_pages",
+    "info":  {
+                 "singularName":  "home-page",
+                 "pluralName":  "home-pages",
+                 "displayName":  "Home Page",
+                 "description":  "Landing page hero, stats and section headings"
+             },
+    "options":  {
+                    "draftAndPublish":  true
+                },
+    "pluginOptions":  {
+                          "i18n":  {
+                                       "localized":  true
+                                   }
+                      },
+    "attributes":  {
+                       "hero_title":  {
+                                          "type":  "string",
+                                          "default":  "Understanding Safety \u0026 Agency among Home-Based Women Workers"
+                                      },
+                       "hero_subtitle":  {
+                                             "type":  "text",
+                                             "default":  "What changed for women home-based workers in five locations, how it happened, and what works to make home and work safer."
+                                         },
+                       "hero_quote":  {
+                                          "type":  "text",
+                                          "default":  "[Direct quote from a home-based worker]"
+                                      },
+                       "hero_quote_author":  {
+                                                 "type":  "string",
+                                                 "default":  "Home-based worker, [location]"
+                                             },
+                       "hero_image":  {
+                                          "type":  "media",
+                                          "multiple":  false,
+                                          "allowedTypes":  [
+                                                               "images"
+                                                           ]
+                                      },
+                       "hero_cta_primary_label":  {
+                                                      "type":  "string",
+                                                      "default":  "Explore the findings"
+                                                  },
+                       "hero_cta_primary_url":  {
+                                                    "type":  "string",
+                                                    "default":  "/findings"
+                                                },
+                       "hero_cta_secondary_label":  {
+                                                        "type":  "string",
+                                                        "default":  "Download the report"
+                                                    },
+                       "hero_cta_secondary_url":  {
+                                                      "type":  "string",
+                                                      "default":  "/stories#full-report"
+                                                  },
+                       "stat_locations":  {
+                                              "type":  "integer",
+                                              "default":  5
+                                          },
+                       "stat_partners":  {
+                                             "type":  "integer",
+                                             "default":  7
+                                         },
+                       "stat_countries":  {
+                                              "type":  "integer",
+                                              "default":  2
+                                          },
+                       "stat_women_surveyed":  {
+                                                   "type":  "integer",
+                                                   "default":  303
+                                               },
+                       "pathways_heading":  {
+                                                "type":  "string",
+                                                "default":  "How change happens: Pathways to Change"
+                                            },
+                       "pathways_subheading":  {
+                                                   "type":  "text",
+                                                   "default":  "The data, listen to our digital stories or three-pager, measured against all five outcomes."
+                                               },
+                       "evidence_heading":  {
+                                                "type":  "string",
+                                                "default":  "From evidence to action"
+                                            },
+                       "partner_heading":  {
+                                               "type":  "string",
+                                               "default":  "Partner approaches"
+                                           },
+                       "partner_subheading":  {
+                                                  "type":  "text",
+                                                  "default":  "Seven partners, five locations. A different way of reaching women at home and at work."
+                                              },
+                       "voices_heading":  {
+                                              "type":  "string",
+                                              "default":  "Voices from the field"
+                                          },
+                       "voices_subheading":  {
+                                                 "type":  "text",
+                                                 "default":  "In their own words: women home-based workers on what changed for them, at home and at work."
+                                             },
+                       "who_heading":  {
+                                           "type":  "string",
+                                           "default":  "Who is this for?"
+                                       }
+                   }
 }
