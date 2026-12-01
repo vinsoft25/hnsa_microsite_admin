@@ -491,6 +491,11 @@ export interface ApiAboutPageAboutPage extends Struct.SingleTypeSchema {
   options: {
     draftAndPublish: true;
   };
+  pluginOptions: {
+    i18n: {
+      localized: true;
+    };
+  };
   attributes: {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -511,13 +516,12 @@ export interface ApiAboutPageAboutPage extends Struct.SingleTypeSchema {
     in_depth_interviews: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'~30'>;
     key_informant_interviews: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'16\u201318'>;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
+      Schema.Attribute.DefaultTo<'16\u00E2\u20AC\u201C18'>;
+    locale: Schema.Attribute.String;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::about-page.about-page'
-    > &
-      Schema.Attribute.Private;
+    >;
     overview_content: Schema.Attribute.RichText;
     overview_heading: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Programme overview'>;
@@ -544,6 +548,11 @@ export interface ApiCaseStudyCaseStudy extends Struct.CollectionTypeSchema {
   options: {
     draftAndPublish: true;
   };
+  pluginOptions: {
+    i18n: {
+      localized: true;
+    };
+  };
   attributes: {
     content: Schema.Attribute.RichText;
     country: Schema.Attribute.Enumeration<['India', 'Nepal']>;
@@ -551,12 +560,11 @@ export interface ApiCaseStudyCaseStudy extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    locale: Schema.Attribute.String;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::case-study.case-study'
-    > &
-      Schema.Attribute.Private;
+    >;
     location: Schema.Attribute.String;
     pdf_file: Schema.Attribute.Media<'files'>;
     publishedAt: Schema.Attribute.DateTime;
@@ -572,13 +580,18 @@ export interface ApiCaseStudyCaseStudy extends Struct.CollectionTypeSchema {
 export interface ApiFindingFinding extends Struct.CollectionTypeSchema {
   collectionName: 'findings';
   info: {
-    description: 'Pathway findings \u2014 Awareness to Safety & Agency';
+    description: 'Pathway findings \u00E2\u20AC\u201D Awareness to Safety & Agency';
     displayName: 'Finding';
     pluralName: 'findings';
     singularName: 'finding';
   };
   options: {
     draftAndPublish: true;
+  };
+  pluginOptions: {
+    i18n: {
+      localized: true;
+    };
   };
   attributes: {
     blocking_factors: Schema.Attribute.RichText;
@@ -589,12 +602,11 @@ export interface ApiFindingFinding extends Struct.CollectionTypeSchema {
       Schema.Attribute.Private;
     enabling_factors: Schema.Attribute.RichText;
     indicator_label: Schema.Attribute.String;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    locale: Schema.Attribute.String;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::finding.finding'
-    > &
-      Schema.Attribute.Private;
+    >;
     location_data: Schema.Attribute.JSON;
     pathway_stage: Schema.Attribute.Enumeration<
       [
@@ -629,20 +641,24 @@ export interface ApiGlobalSettingGlobalSetting extends Struct.SingleTypeSchema {
   options: {
     draftAndPublish: true;
   };
+  pluginOptions: {
+    i18n: {
+      localized: true;
+    };
+  };
   attributes: {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     draft_banner_text: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'Draft 1 for HNSA review \u00B7 wireframe layout and content only, not the final design \u00B7 [brackets] = content to come from partners'>;
+      Schema.Attribute.DefaultTo<'Draft 1 for HNSA review \u00C2\u00B7 wireframe layout and content only, not the final design \u00C2\u00B7 [brackets] = content to come from partners'>;
     footer_tagline: Schema.Attribute.Text &
       Schema.Attribute.DefaultTo<"HomeNet South Asia shares evidence from HomeNet South Asia's work with women home-based workers in India and Nepal.">;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    locale: Schema.Attribute.String;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::global-setting.global-setting'
-    > &
-      Schema.Attribute.Private;
+    >;
     publishedAt: Schema.Attribute.DateTime;
     show_draft_banner: Schema.Attribute.Boolean &
       Schema.Attribute.DefaultTo<true>;
@@ -664,6 +680,11 @@ export interface ApiHomePageHomePage extends Struct.SingleTypeSchema {
   };
   options: {
     draftAndPublish: true;
+  };
+  pluginOptions: {
+    i18n: {
+      localized: true;
+    };
   };
   attributes: {
     createdAt: Schema.Attribute.DateTime;
@@ -688,12 +709,11 @@ export interface ApiHomePageHomePage extends Struct.SingleTypeSchema {
       Schema.Attribute.DefaultTo<'What changed for women home-based workers in five locations, how it happened, and what works to make home and work safer.'>;
     hero_title: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Understanding Safety & Agency among Home-Based Women Workers'>;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    locale: Schema.Attribute.String;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::home-page.home-page'
-    > &
-      Schema.Attribute.Private;
+    >;
     partner_heading: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Partner approaches'>;
     partner_subheading: Schema.Attribute.Text &
@@ -731,13 +751,17 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
   options: {
     draftAndPublish: true;
   };
+  pluginOptions: {
+    i18n: {
+      localized: true;
+    };
+  };
   attributes: {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<'oneToMany', 'api::page.page'> &
-      Schema.Attribute.Private;
+    locale: Schema.Attribute.String;
+    localizations: Schema.Attribute.Relation<'oneToMany', 'api::page.page'>;
     publishedAt: Schema.Attribute.DateTime;
     sections: Schema.Attribute.DynamicZone<
       [
@@ -759,13 +783,18 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
 export interface ApiPartnerPartner extends Struct.CollectionTypeSchema {
   collectionName: 'partners';
   info: {
-    description: 'Partner organisations \u2014 India and Nepal';
+    description: 'Partner organisations \u00E2\u20AC\u201D India and Nepal';
     displayName: 'Partner';
     pluralName: 'partners';
     singularName: 'partner';
   };
   options: {
     draftAndPublish: true;
+  };
+  pluginOptions: {
+    i18n: {
+      localized: true;
+    };
   };
   attributes: {
     approach: Schema.Attribute.RichText;
@@ -775,12 +804,11 @@ export interface ApiPartnerPartner extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    locale: Schema.Attribute.String;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::partner.partner'
-    > &
-      Schema.Attribute.Private;
+    >;
     location: Schema.Attribute.String & Schema.Attribute.Required;
     logo: Schema.Attribute.Media<'images'>;
     materials: Schema.Attribute.Component<'partner.material', true>;
@@ -807,6 +835,11 @@ export interface ApiPolicyPolicy extends Struct.CollectionTypeSchema {
   options: {
     draftAndPublish: true;
   };
+  pluginOptions: {
+    i18n: {
+      localized: true;
+    };
+  };
   attributes: {
     audience: Schema.Attribute.Enumeration<
       ['government', 'brands_supply_chains', 'donors_funders']
@@ -815,12 +848,8 @@ export interface ApiPolicyPolicy extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::policy.policy'
-    > &
-      Schema.Attribute.Private;
+    locale: Schema.Attribute.String;
+    localizations: Schema.Attribute.Relation<'oneToMany', 'api::policy.policy'>;
     pdf_file: Schema.Attribute.Media<'files'>;
     publishedAt: Schema.Attribute.DateTime;
     slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
@@ -843,15 +872,19 @@ export interface ApiStoryStory extends Struct.CollectionTypeSchema {
   options: {
     draftAndPublish: true;
   };
+  pluginOptions: {
+    i18n: {
+      localized: true;
+    };
+  };
   attributes: {
     content: Schema.Attribute.RichText;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     is_featured: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<'oneToMany', 'api::story.story'> &
-      Schema.Attribute.Private;
+    locale: Schema.Attribute.String;
+    localizations: Schema.Attribute.Relation<'oneToMany', 'api::story.story'>;
     location: Schema.Attribute.String;
     partner: Schema.Attribute.Relation<'manyToOne', 'api::partner.partner'>;
     pathway_stage: Schema.Attribute.Enumeration<
@@ -886,18 +919,22 @@ export interface ApiWhatWorkWhatWork extends Struct.CollectionTypeSchema {
   options: {
     draftAndPublish: true;
   };
+  pluginOptions: {
+    i18n: {
+      localized: true;
+    };
+  };
   attributes: {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     description: Schema.Attribute.Text;
     learn_in_pathways: Schema.Attribute.String;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    locale: Schema.Attribute.String;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::what-work.what-work'
-    > &
-      Schema.Attribute.Private;
+    >;
     publishedAt: Schema.Attribute.DateTime;
     seen_in_partners: Schema.Attribute.Text;
     strategy_name: Schema.Attribute.String & Schema.Attribute.Required;

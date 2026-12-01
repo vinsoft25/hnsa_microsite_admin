@@ -1,75 +1,79 @@
-{
-  "kind": "singleType",
-  "collectionName": "about_pages",
-  "info": {
-    "singularName": "about-page",
-    "pluralName": "about-pages",
-    "displayName": "About Page",
-    "description": "About the Study page content"
-  },
-  "options": {
-    "draftAndPublish": true
-  },
-  "pluginOptions": {},
-  "attributes": {
-    "title": {
-      "type": "string",
-      "default": "About the Study"
-    },
-    "subtitle": {
-      "type": "text",
-      "default": "An evaluation of HomeNet South Asia's programme on violence against women home-based workers in India and Nepal, now in its second year."
-    },
-    "overview_heading": {
-      "type": "string",
-      "default": "Programme overview"
-    },
-    "overview_content": {
-      "type": "richtext"
-    },
-    "glance_countries": {
-      "type": "string",
-      "default": "India, Nepal"
-    },
-    "glance_locations": {
-      "type": "string",
-      "default": "Ahmedabad, Delhi, Bihar, Tiruppur, Kathmandu Valley"
-    },
-    "glance_partners": {
-      "type": "string",
-      "default": "7"
-    },
-    "glance_year": {
-      "type": "string",
-      "default": "Year 2"
-    },
-    "glance_evaluation_by": {
-      "type": "string",
-      "default": "BridgeBounds"
-    },
-    "evaluation_heading": {
-      "type": "string",
-      "default": "Evaluation design & methods"
-    },
-    "evaluation_subtitle": {
-      "type": "text",
-      "default": "A mixed-methods design that combines a survey with conversations with women, their families, partners and local officials."
-    },
-    "women_surveyed": {
-      "type": "integer",
-      "default": 303
-    },
-    "focus_groups": {
-      "type": "integer",
-      "default": 7
-    },
-    "in_depth_interviews": {
-      "type": "string",
-      "default": "~30"
-    },
-    "key_informant_interviews": {
-      "type": "string",
-      "default": "16–18"
-    }
-  }
+﻿{
+    "kind":  "singleType",
+    "collectionName":  "about_pages",
+    "info":  {
+                 "singularName":  "about-page",
+                 "pluralName":  "about-pages",
+                 "displayName":  "About Page",
+                 "description":  "About the Study page content"
+             },
+    "options":  {
+                    "draftAndPublish":  true
+                },
+    "pluginOptions":  {
+                          "i18n":  {
+                                       "localized":  true
+                                   }
+                      },
+    "attributes":  {
+                       "title":  {
+                                     "type":  "string",
+                                     "default":  "About the Study"
+                                 },
+                       "subtitle":  {
+                                        "type":  "text",
+                                        "default":  "An evaluation of HomeNet South Asia\u0027s programme on violence against women home-based workers in India and Nepal, now in its second year."
+                                    },
+                       "overview_heading":  {
+                                                "type":  "string",
+                                                "default":  "Programme overview"
+                                            },
+                       "overview_content":  {
+                                                "type":  "richtext"
+                                            },
+                       "glance_countries":  {
+                                                "type":  "string",
+                                                "default":  "India, Nepal"
+                                            },
+                       "glance_locations":  {
+                                                "type":  "string",
+                                                "default":  "Ahmedabad, Delhi, Bihar, Tiruppur, Kathmandu Valley"
+                                            },
+                       "glance_partners":  {
+                                               "type":  "string",
+                                               "default":  "7"
+                                           },
+                       "glance_year":  {
+                                           "type":  "string",
+                                           "default":  "Year 2"
+                                       },
+                       "glance_evaluation_by":  {
+                                                    "type":  "string",
+                                                    "default":  "BridgeBounds"
+                                                },
+                       "evaluation_heading":  {
+                                                  "type":  "string",
+                                                  "default":  "Evaluation design \u0026 methods"
+                                              },
+                       "evaluation_subtitle":  {
+                                                   "type":  "text",
+                                                   "default":  "A mixed-methods design that combines a survey with conversations with women, their families, partners and local officials."
+                                               },
+                       "women_surveyed":  {
+                                              "type":  "integer",
+                                              "default":  303
+                                          },
+                       "focus_groups":  {
+                                            "type":  "integer",
+                                            "default":  7
+                                        },
+                       "in_depth_interviews":  {
+                                                   "type":  "string",
+                                                   "default":  "~30"
+                                               },
+                       "key_informant_interviews":  {
+                                                        "type":  "string",
+                                                        "default":  "16â€“18"
+                                                    }
+                   }
 }

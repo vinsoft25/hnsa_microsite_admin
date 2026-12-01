@@ -18,6 +18,7 @@ const PUBLIC_READ_ACTIONS = [
   'api::global-setting.global-setting.find',
   'api::page.page.find',
   'api::page.page.findOne',
+  'plugin::i18n.locales.listLocales',
 ];
 
 export default {
@@ -43,6 +44,20 @@ export default {
             data: { action, role: publicRole.id },
           });
         }
+      }
+
+      // Ensure Hindi (hi) locale exists in Strapi i18n
+      try {
+        const i18nLocales = strapi.plugin('i18n')?.service('locales');
+        if (i18nLocales) {
+          const existingLocales = await i18nLocales.find();
+          const hasHindi = existingLocales.some((l: { code: string }) => l.code === 'hi');
+          if (!hasHindi) {
+            await i18nLocales.create({ name: 'Hindi (hi)', code: 'hi' });
+          }
+        }
+      } catch (localeErr) {
+        strapi.log.warn('Could not auto-create Hindi locale:', localeErr);
       }
     } catch (err) {
       strapi.log.warn('Could not auto-configure public permissions:', err);
