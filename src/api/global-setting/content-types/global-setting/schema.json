@@ -58,6 +58,23 @@
       "type": "text",
       "default": "HomeNet South Asia shares evidence from HomeNet South Asia's work with women home-based workers in India and Nepal."
     },
+    "footer_columns": {
+      "type": "component",
+      "repeatable": true,
+      "component": "navigation.footer-column"
+    },
+    "copyright_text": {
+      "type": "string",
+      "default": "© 2026 HomeNet South Asia"
+    },
+    "footer_back_label": {
+      "type": "string",
+      "default": "Back to hnsatrust.org →"
+    },
+    "footer_back_url": {
+      "type": "string",
+      "default": "https://hnsatrust.org"
+    },
     "report_title": {
       "type": "string",
       "default": "Full report & data"

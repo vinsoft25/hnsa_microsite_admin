@@ -14,6 +14,18 @@ export interface HomeActionCard extends Struct.ComponentSchema {
   };
 }
 
+export interface NavigationFooterColumn extends Struct.ComponentSchema {
+  collectionName: 'components_navigation_footer_columns';
+  info: {
+    description: 'Footer link column with title and links';
+    displayName: 'Footer Column';
+  };
+  attributes: {
+    links: Schema.Attribute.Component<'navigation.sub-link', true>;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface NavigationMenuItem extends Struct.ComponentSchema {
   collectionName: 'components_navigation_menu_items';
   info: {
@@ -30,10 +42,11 @@ export interface NavigationMenuItem extends Struct.ComponentSchema {
 export interface NavigationSubLink extends Struct.ComponentSchema {
   collectionName: 'components_navigation_sub_links';
   info: {
-    description: 'Dropdown child link inside a menu item';
+    description: 'Dropdown or footer child link';
     displayName: 'Sub Link';
   };
   attributes: {
+    external: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     href: Schema.Attribute.String & Schema.Attribute.Required;
     label: Schema.Attribute.String & Schema.Attribute.Required;
   };
@@ -121,6 +134,7 @@ declare module '@strapi/strapi' {
   export namespace Public {
     export interface ComponentSchemas {
       'home.action-card': HomeActionCard;
+      'navigation.footer-column': NavigationFooterColumn;
       'navigation.menu-item': NavigationMenuItem;
       'navigation.sub-link': NavigationSubLink;
       'partner.material': PartnerMaterial;

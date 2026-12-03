@@ -651,6 +651,8 @@ export interface ApiGlobalSettingGlobalSetting extends Struct.SingleTypeSchema {
     };
   };
   attributes: {
+    copyright_text: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'\u00A9 2026 HomeNet South Asia'>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -662,6 +664,14 @@ export interface ApiGlobalSettingGlobalSetting extends Struct.SingleTypeSchema {
     executive_summary_file: Schema.Attribute.Media<'files'>;
     executive_summary_label: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Executive summary'>;
+    footer_back_label: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Back to hnsatrust.org \u2192'>;
+    footer_back_url: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'https://hnsatrust.org'>;
+    footer_columns: Schema.Attribute.Component<
+      'navigation.footer-column',
+      true
+    >;
     footer_tagline: Schema.Attribute.Text &
       Schema.Attribute.DefaultTo<"HomeNet South Asia shares evidence from HomeNet South Asia's work with women home-based workers in India and Nepal.">;
     get_help_label: Schema.Attribute.String &
