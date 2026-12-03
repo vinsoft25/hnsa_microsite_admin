@@ -516,16 +516,20 @@ export interface ApiAboutPageAboutPage extends Struct.SingleTypeSchema {
     in_depth_interviews: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'~30'>;
     key_informant_interviews: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'16\u00E2\u20AC\u201C18'>;
+      Schema.Attribute.DefaultTo<'16\u201318'>;
     locale: Schema.Attribute.String;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::about-page.about-page'
     >;
+    methodology_details: Schema.Attribute.RichText;
+    methodology_title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'More on the approach: Pathways to Change analysis, partner questionnaire, comparing models'>;
     overview_content: Schema.Attribute.RichText;
     overview_heading: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Programme overview'>;
     publishedAt: Schema.Attribute.DateTime;
+    study_map_image: Schema.Attribute.Media<'images'>;
     subtitle: Schema.Attribute.Text &
       Schema.Attribute.DefaultTo<"An evaluation of HomeNet South Asia's programme on violence against women home-based workers in India and Nepal, now in its second year.">;
     title: Schema.Attribute.String &
@@ -647,11 +651,27 @@ export interface ApiGlobalSettingGlobalSetting extends Struct.SingleTypeSchema {
     };
   };
   attributes: {
+    copyright_text: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'\u00A9 2026 HomeNet South Asia'>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    data_tables_csv: Schema.Attribute.Media<'files'>;
+    data_tables_label: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Data tables \u2013 CSV'>;
     draft_banner_text: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Draft 1 for HNSA review \u00B7 wireframe layout and content only, not the final design \u00B7 [brackets] = content to come from partners'>;
+    executive_summary_file: Schema.Attribute.Media<'files'>;
+    executive_summary_label: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Executive summary'>;
+    footer_back_label: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Back to hnsatrust.org \u2192'>;
+    footer_back_url: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'https://hnsatrust.org'>;
+    footer_columns: Schema.Attribute.Component<
+      'navigation.footer-column',
+      true
+    >;
     footer_tagline: Schema.Attribute.Text &
       Schema.Attribute.DefaultTo<"HomeNet South Asia shares evidence from HomeNet South Asia's work with women home-based workers in India and Nepal.">;
     get_help_label: Schema.Attribute.String &
@@ -670,6 +690,14 @@ export interface ApiGlobalSettingGlobalSetting extends Struct.SingleTypeSchema {
       Schema.Attribute.DefaultTo<'Quick exit \u00D7'>;
     quick_exit_url: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'https://www.google.com'>;
+    report_cover: Schema.Attribute.Media<'images'>;
+    report_description: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'The complete evaluation report, a descriptive summary and data tables.'>;
+    report_pdf: Schema.Attribute.Media<'files'>;
+    report_pdf_label: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Publication report \u2013 PDF'>;
+    report_title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Full report & data'>;
     show_draft_banner: Schema.Attribute.Boolean &
       Schema.Attribute.DefaultTo<true>;
     site_name: Schema.Attribute.String &
@@ -747,6 +775,7 @@ export interface ApiHomePageHomePage extends Struct.SingleTypeSchema {
       Schema.Attribute.DefaultTo<'Voices from the field'>;
     voices_subheading: Schema.Attribute.Text &
       Schema.Attribute.DefaultTo<'In their own words: women home-based workers on what changed for them, at home and at work.'>;
+    who_cards: Schema.Attribute.Component<'home.action-card', true>;
     who_heading: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Who is this for?'>;
   };

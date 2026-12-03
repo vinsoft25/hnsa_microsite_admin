@@ -1,4 +1,4 @@
-﻿{
+{
     "kind":  "singleType",
     "collectionName":  "about_pages",
     "info":  {
@@ -73,7 +73,19 @@
                                                },
                        "key_informant_interviews":  {
                                                         "type":  "string",
-                                                        "default":  "16â€“18"
-                                                    }
+                                                        "default":  "16–18"
+                                                    },
+                       "methodology_title":  {
+                                                 "type":  "string",
+                                                 "default":  "More on the approach: Pathways to Change analysis, partner questionnaire, comparing models"
+                                             },
+                       "methodology_details":  {
+                                                   "type":  "richtext"
+                                               },
+                       "study_map_image":  {
+                                               "type":  "media",
+                                               "multiple":  false,
+                                               "allowedTypes":  ["images"]
+                                           }
                    }
 }

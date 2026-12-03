@@ -67,7 +67,7 @@ export default {
         const globalDoc = strapi.documents('api::global-setting.global-setting');
         const existingGlobal = await globalDoc.findFirst({
           locale: 'en',
-          populate: ['menu_items'],
+          populate: ['menu_items', 'footer_columns'],
         });
 
         const defaultMenuItems = [
@@ -92,6 +92,54 @@ export default {
           { label: 'Stories', href: '/stories', children: [] },
         ];
 
+        const defaultFooterColumns = [
+          {
+            title: 'Explore',
+            links: [
+              { label: 'Home', href: '/', external: false },
+              { label: 'About the Study', href: '/about', external: false },
+              { label: 'Pathways & Findings', href: '/findings', external: false },
+              { label: 'Partner Approaches', href: '/approaches', external: false },
+              { label: 'Stories', href: '/stories', external: false },
+            ],
+          },
+          {
+            title: 'Downloads',
+            links: [
+              { label: 'Evaluation report', href: '/stories#full-report', external: false },
+              { label: 'Policy briefs', href: '/stories#policies', external: false },
+              { label: 'Partner materials', href: '/approaches', external: false },
+              { label: 'Case studies', href: '/stories#case-studies', external: false },
+            ],
+          },
+          {
+            title: 'About',
+            links: [
+              { label: 'HomeNet South Asia', href: 'https://hnsatrust.org', external: true },
+              { label: 'Implementing partners', href: '/approaches', external: false },
+              { label: 'Evaluation by BridgeBounds', href: '/about', external: false },
+              { label: 'Supported by [DONOR NAME]', href: '/about', external: false },
+            ],
+          },
+          {
+            title: 'Trust & safety',
+            links: [
+              { label: 'Ethics & safeguarding', href: '/about', external: false },
+              { label: 'Privacy', href: '/about', external: false },
+              { label: 'Accessibility', href: '/about', external: false },
+              { label: 'How to leave this site quickly', href: '/about', external: false },
+            ],
+          },
+          {
+            title: 'Get help & contact',
+            links: [
+              { label: 'Helplines in India & Nepal', href: '/about', external: false },
+              { label: 'Contact us', href: '/about', external: false },
+              { label: 'Get updates by email', href: '/about', external: false },
+            ],
+          },
+        ];
+
         if (!existingGlobal) {
           await globalDoc.create({
             locale: 'en',
@@ -103,17 +151,23 @@ export default {
               quick_exit_url: 'https://www.google.com',
               show_draft_banner: true,
               menu_items: defaultMenuItems,
+              footer_columns: defaultFooterColumns,
             },
           });
-        } else if (!existingGlobal.menu_items || existingGlobal.menu_items.length === 0) {
-          await globalDoc.update({
-            documentId: existingGlobal.documentId,
-            locale: 'en',
-            status: 'published',
-            data: {
-              menu_items: defaultMenuItems,
-            },
-          });
+        } else {
+          const needsMenu = !existingGlobal.menu_items || existingGlobal.menu_items.length === 0;
+          const needsFooter = !existingGlobal.footer_columns || existingGlobal.footer_columns.length === 0;
+          if (needsMenu || needsFooter) {
+            await globalDoc.update({
+              documentId: existingGlobal.documentId,
+              locale: 'en',
+              status: 'published',
+              data: {
+                ...(needsMenu ? { menu_items: defaultMenuItems } : {}),
+                ...(needsFooter ? { footer_columns: defaultFooterColumns } : {}),
+              },
+            });
+          }
         }
       } catch (seedErr) {
         strapi.log.warn('Could not seed default Global Settings:', seedErr);
@@ -124,7 +178,7 @@ export default {
         const homeDoc = strapi.documents('api::home-page.home-page');
         const existingHome = await homeDoc.findFirst({
           locale: 'en',
-          populate: ['evidence_cards'],
+          populate: ['evidence_cards', 'who_cards'],
         });
         const defaultEvidenceCards = [
           {
@@ -147,15 +201,47 @@ export default {
           },
         ];
 
-        if (existingHome && (!existingHome.evidence_cards || existingHome.evidence_cards.length === 0)) {
-          await homeDoc.update({
-            documentId: existingHome.documentId,
-            locale: 'en',
-            status: 'published',
-            data: {
-              evidence_cards: defaultEvidenceCards,
-            },
-          });
+        const defaultWhoCards = [
+          {
+            title: 'Donors & funders',
+            description: 'Find out what works and the return on investment.',
+            link_label: 'Pathways & Findings →',
+            link_url: '/findings',
+          },
+          {
+            title: 'Network members',
+            description: 'See how partners used collective approaches.',
+            link_label: 'Partner Approaches →',
+            link_url: '/approaches',
+          },
+          {
+            title: 'Researchers',
+            description: 'Get the full methodology, data tables and report.',
+            link_label: 'About the Study →',
+            link_url: '/about',
+          },
+          {
+            title: 'Master trainers',
+            description: 'Download training guides and partner materials.',
+            link_label: 'Partner materials →',
+            link_url: '/approaches',
+          },
+        ];
+
+        if (existingHome) {
+          const needsEvidence = !existingHome.evidence_cards || existingHome.evidence_cards.length === 0;
+          const needsWho = !existingHome.who_cards || existingHome.who_cards.length === 0;
+          if (needsEvidence || needsWho) {
+            await homeDoc.update({
+              documentId: existingHome.documentId,
+              locale: 'en',
+              status: 'published',
+              data: {
+                ...(needsEvidence ? { evidence_cards: defaultEvidenceCards } : {}),
+                ...(needsWho ? { who_cards: defaultWhoCards } : {}),
+              },
+            });
+          }
         }
       } catch (homeSeedErr) {
         strapi.log.warn('Could not seed Home Page evidence_cards:', homeSeedErr);

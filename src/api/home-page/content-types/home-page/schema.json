@@ -112,6 +112,11 @@
                        "who_heading":  {
                                            "type":  "string",
                                            "default":  "Who is this for?"
-                                       }
+                                       },
+                       "who_cards":  {
+                                         "type":  "component",
+                                         "repeatable":  true,
+                                         "component":  "home.action-card"
+                                     }
                    }
 }

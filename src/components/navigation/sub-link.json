@@ -2,7 +2,7 @@
   "collectionName": "components_navigation_sub_links",
   "info": {
     "displayName": "Sub Link",
-    "description": "Dropdown child link inside a menu item"
+    "description": "Dropdown or footer child link"
   },
   "options": {},
   "attributes": {
@@ -13,6 +13,10 @@
     "href": {
       "type": "string",
       "required": true
+    },
+    "external": {
+      "type": "boolean",
+      "default": false
     }
   }
 }
