@@ -516,16 +516,20 @@ export interface ApiAboutPageAboutPage extends Struct.SingleTypeSchema {
     in_depth_interviews: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'~30'>;
     key_informant_interviews: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'16\u00E2\u20AC\u201C18'>;
+      Schema.Attribute.DefaultTo<'16\u201318'>;
     locale: Schema.Attribute.String;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::about-page.about-page'
     >;
+    methodology_details: Schema.Attribute.RichText;
+    methodology_title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'More on the approach: Pathways to Change analysis, partner questionnaire, comparing models'>;
     overview_content: Schema.Attribute.RichText;
     overview_heading: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Programme overview'>;
     publishedAt: Schema.Attribute.DateTime;
+    study_map_image: Schema.Attribute.Media<'images'>;
     subtitle: Schema.Attribute.Text &
       Schema.Attribute.DefaultTo<"An evaluation of HomeNet South Asia's programme on violence against women home-based workers in India and Nepal, now in its second year.">;
     title: Schema.Attribute.String &
