@@ -1,0 +1,25 @@
+{
+  "kind": "collectionType",
+  "collectionName": "recommendations",
+  "info": {
+    "singularName": "recommendation",
+    "pluralName": "recommendations",
+    "displayName": "Recommendation",
+    "description": "Key recommendations grouped by audience"
+  },
+  "options": { "draftAndPublish": true },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "text": { "type": "text", "required": true },
+    "audience": {
+      "type": "enumeration",
+      "enum": ["governments", "brands_supply_chains", "donors_funders", "network_ngos"],
+      "required": true
+    },
+    "order": { "type": "integer", "default": 1 }
+  }
+}

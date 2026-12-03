@@ -13,6 +13,8 @@ const PUBLIC_READ_ACTIONS = [
   'api::policy.policy.findOne',
   'api::what-work.what-work.find',
   'api::what-work.what-work.findOne',
+  'api::recommendation.recommendation.find',
+  'api::recommendation.recommendation.findOne',
   'api::home-page.home-page.find',
   'api::about-page.about-page.find',
   'api::global-setting.global-setting.find',
@@ -58,6 +60,105 @@ export default {
         }
       } catch (localeErr) {
         strapi.log.warn('Could not auto-create Hindi locale:', localeErr);
+      }
+
+      // Seed default Global Settings navigation menu if not already set
+      try {
+        const globalDoc = strapi.documents('api::global-setting.global-setting');
+        const existingGlobal = await globalDoc.findFirst({
+          locale: 'en',
+          populate: ['menu_items'],
+        });
+
+        const defaultMenuItems = [
+          { label: 'About the Study', href: '/about', children: [] },
+          {
+            label: 'Pathways & Findings',
+            href: '/findings',
+            children: [
+              { label: 'Findings', href: '/findings' },
+              { label: 'What Works', href: '/findings/what-works' },
+              { label: 'Key Recommendations', href: '/findings/recommendations' },
+            ],
+          },
+          {
+            label: 'Partner Approaches',
+            href: '/approaches',
+            children: [
+              { label: 'India — 4 partners', href: '/approaches/india' },
+              { label: 'Nepal — 3 partners', href: '/approaches/nepal' },
+            ],
+          },
+          { label: 'Stories', href: '/stories', children: [] },
+        ];
+
+        if (!existingGlobal) {
+          await globalDoc.create({
+            locale: 'en',
+            status: 'published',
+            data: {
+              get_help_label: 'Get help',
+              get_help_url: '#get-help',
+              quick_exit_label: 'Quick exit ×',
+              quick_exit_url: 'https://www.google.com',
+              show_draft_banner: true,
+              menu_items: defaultMenuItems,
+            },
+          });
+        } else if (!existingGlobal.menu_items || existingGlobal.menu_items.length === 0) {
+          await globalDoc.update({
+            documentId: existingGlobal.documentId,
+            locale: 'en',
+            status: 'published',
+            data: {
+              menu_items: defaultMenuItems,
+            },
+          });
+        }
+      } catch (seedErr) {
+        strapi.log.warn('Could not seed default Global Settings:', seedErr);
+      }
+
+      // Seed default Home Page evidence_cards if empty
+      try {
+        const homeDoc = strapi.documents('api::home-page.home-page');
+        const existingHome = await homeDoc.findFirst({
+          locale: 'en',
+          populate: ['evidence_cards'],
+        });
+        const defaultEvidenceCards = [
+          {
+            title: 'What Works',
+            description: 'Strategies that made home and work safer across seven partners.',
+            link_label: 'Read what works →',
+            link_url: '/findings/what-works',
+          },
+          {
+            title: 'Policies',
+            description: 'Policy briefs for governments, brands and supply chains, and donors.',
+            link_label: 'Download the briefs →',
+            link_url: '/stories#policies',
+          },
+          {
+            title: 'Key Recommendations',
+            description: 'What key groups need to do, grouped by who needs to act.',
+            link_label: 'See the recommendations →',
+            link_url: '/findings/recommendations',
+          },
+        ];
+
+        if (existingHome && (!existingHome.evidence_cards || existingHome.evidence_cards.length === 0)) {
+          await homeDoc.update({
+            documentId: existingHome.documentId,
+            locale: 'en',
+            status: 'published',
+            data: {
+              evidence_cards: defaultEvidenceCards,
+            },
+          });
+        }
+      } catch (homeSeedErr) {
+        strapi.log.warn('Could not seed Home Page evidence_cards:', homeSeedErr);
       }
     } catch (err) {
       strapi.log.warn('Could not auto-configure public permissions:', err);

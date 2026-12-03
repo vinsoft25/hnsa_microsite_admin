@@ -1,4 +1,4 @@
-﻿{
+{
     "kind":  "singleType",
     "collectionName":  "home_pages",
     "info":  {
@@ -83,6 +83,11 @@
                                                 "type":  "string",
                                                 "default":  "From evidence to action"
                                             },
+                       "evidence_cards":  {
+                                              "type":  "component",
+                                              "repeatable":  true,
+                                              "component":  "home.action-card"
+                                          },
                        "partner_heading":  {
                                                "type":  "string",
                                                "default":  "Partner approaches"

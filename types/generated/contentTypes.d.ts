@@ -633,7 +633,7 @@ export interface ApiFindingFinding extends Struct.CollectionTypeSchema {
 export interface ApiGlobalSettingGlobalSetting extends Struct.SingleTypeSchema {
   collectionName: 'global_settings';
   info: {
-    description: 'Site-wide banner, footer and branding settings';
+    description: 'Site-wide navigation menu, logo, banner, footer and branding settings';
     displayName: 'Global Settings';
     pluralName: 'global-settings';
     singularName: 'global-setting';
@@ -651,15 +651,25 @@ export interface ApiGlobalSettingGlobalSetting extends Struct.SingleTypeSchema {
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     draft_banner_text: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'Draft 1 for HNSA review \u00C2\u00B7 wireframe layout and content only, not the final design \u00C2\u00B7 [brackets] = content to come from partners'>;
+      Schema.Attribute.DefaultTo<'Draft 1 for HNSA review \u00B7 wireframe layout and content only, not the final design \u00B7 [brackets] = content to come from partners'>;
     footer_tagline: Schema.Attribute.Text &
       Schema.Attribute.DefaultTo<"HomeNet South Asia shares evidence from HomeNet South Asia's work with women home-based workers in India and Nepal.">;
+    get_help_label: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Get help'>;
+    get_help_url: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'#get-help'>;
     locale: Schema.Attribute.String;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::global-setting.global-setting'
     >;
+    logo: Schema.Attribute.Media<'images'>;
+    menu_items: Schema.Attribute.Component<'navigation.menu-item', true>;
     publishedAt: Schema.Attribute.DateTime;
+    quick_exit_label: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Quick exit \u00D7'>;
+    quick_exit_url: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'https://www.google.com'>;
     show_draft_banner: Schema.Attribute.Boolean &
       Schema.Attribute.DefaultTo<true>;
     site_name: Schema.Attribute.String &
@@ -690,6 +700,7 @@ export interface ApiHomePageHomePage extends Struct.SingleTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    evidence_cards: Schema.Attribute.Component<'home.action-card', true>;
     evidence_heading: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'From evidence to action'>;
     hero_cta_primary_label: Schema.Attribute.String &
@@ -861,6 +872,45 @@ export interface ApiPolicyPolicy extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiRecommendationRecommendation
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'recommendations';
+  info: {
+    description: 'Key recommendations grouped by audience';
+    displayName: 'Recommendation';
+    pluralName: 'recommendations';
+    singularName: 'recommendation';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  pluginOptions: {
+    i18n: {
+      localized: true;
+    };
+  };
+  attributes: {
+    audience: Schema.Attribute.Enumeration<
+      ['governments', 'brands_supply_chains', 'donors_funders', 'network_ngos']
+    > &
+      Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::recommendation.recommendation'
+    >;
+    order: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<1>;
+    publishedAt: Schema.Attribute.DateTime;
+    text: Schema.Attribute.Text & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiStoryStory extends Struct.CollectionTypeSchema {
   collectionName: 'stories';
   info: {
@@ -929,6 +979,8 @@ export interface ApiWhatWorkWhatWork extends Struct.CollectionTypeSchema {
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     description: Schema.Attribute.Text;
+    item_type: Schema.Attribute.Enumeration<['strategy', 'barrier']> &
+      Schema.Attribute.DefaultTo<'strategy'>;
     learn_in_pathways: Schema.Attribute.String;
     locale: Schema.Attribute.String;
     localizations: Schema.Attribute.Relation<
@@ -1489,6 +1541,7 @@ declare module '@strapi/strapi' {
       'api::page.page': ApiPagePage;
       'api::partner.partner': ApiPartnerPartner;
       'api::policy.policy': ApiPolicyPolicy;
+      'api::recommendation.recommendation': ApiRecommendationRecommendation;
       'api::story.story': ApiStoryStory;
       'api::what-work.what-work': ApiWhatWorkWhatWork;
       'plugin::content-releases.release': PluginContentReleasesRelease;

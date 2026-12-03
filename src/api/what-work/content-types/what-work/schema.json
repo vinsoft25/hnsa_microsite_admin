@@ -1,4 +1,4 @@
-﻿{
+{
     "kind":  "collectionType",
     "collectionName":  "what_works",
     "info":  {
@@ -15,6 +15,11 @@
                                              "type":  "string",
                                              "required":  true
                                          },
+                       "item_type":  {
+                                         "type":  "enumeration",
+                                         "enum":  ["strategy", "barrier"],
+                                         "default":  "strategy"
+                                     },
                        "description":  {
                                            "type":  "text"
                                        },

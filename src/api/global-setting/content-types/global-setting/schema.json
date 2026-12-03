@@ -1,36 +1,62 @@
-﻿{
-    "kind":  "singleType",
-    "collectionName":  "global_settings",
-    "info":  {
-                 "singularName":  "global-setting",
-                 "pluralName":  "global-settings",
-                 "displayName":  "Global Settings",
-                 "description":  "Site-wide banner, footer and branding settings"
-             },
-    "options":  {
-                    "draftAndPublish":  true
-                },
-    "pluginOptions":  {
-                          "i18n":  {
-                                       "localized":  true
-                                   }
-                      },
-    "attributes":  {
-                       "show_draft_banner":  {
-                                                 "type":  "boolean",
-                                                 "default":  true
-                                             },
-                       "draft_banner_text":  {
-                                                 "type":  "string",
-                                                 "default":  "Draft 1 for HNSA review Â· wireframe layout and content only, not the final design Â· [brackets] = content to come from partners"
-                                             },
-                       "site_name":  {
-                                         "type":  "string",
-                                         "default":  "VAW Microsite"
-                                     },
-                       "footer_tagline":  {
-                                              "type":  "text",
-                                              "default":  "HomeNet South Asia shares evidence from HomeNet South Asia\u0027s work with women home-based workers in India and Nepal."
-                                          }
-                   }
+{
+  "kind": "singleType",
+  "collectionName": "global_settings",
+  "info": {
+    "singularName": "global-setting",
+    "pluralName": "global-settings",
+    "displayName": "Global Settings",
+    "description": "Site-wide navigation menu, logo, banner, footer and branding settings"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "menu_items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "navigation.menu-item"
+    },
+    "get_help_label": {
+      "type": "string",
+      "default": "Get help"
+    },
+    "get_help_url": {
+      "type": "string",
+      "default": "#get-help"
+    },
+    "quick_exit_label": {
+      "type": "string",
+      "default": "Quick exit ×"
+    },
+    "quick_exit_url": {
+      "type": "string",
+      "default": "https://www.google.com"
+    },
+    "show_draft_banner": {
+      "type": "boolean",
+      "default": true
+    },
+    "draft_banner_text": {
+      "type": "string",
+      "default": "Draft 1 for HNSA review · wireframe layout and content only, not the final design · [brackets] = content to come from partners"
+    },
+    "site_name": {
+      "type": "string",
+      "default": "VAW Microsite"
+    },
+    "footer_tagline": {
+      "type": "text",
+      "default": "HomeNet South Asia shares evidence from HomeNet South Asia's work with women home-based workers in India and Nepal."
+    }
+  }
 }
