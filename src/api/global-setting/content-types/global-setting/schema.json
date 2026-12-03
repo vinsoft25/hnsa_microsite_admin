@@ -57,6 +57,46 @@
     "footer_tagline": {
       "type": "text",
       "default": "HomeNet South Asia shares evidence from HomeNet South Asia's work with women home-based workers in India and Nepal."
+    },
+    "report_title": {
+      "type": "string",
+      "default": "Full report & data"
+    },
+    "report_description": {
+      "type": "text",
+      "default": "The complete evaluation report, a descriptive summary and data tables."
+    },
+    "report_cover": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "report_pdf_label": {
+      "type": "string",
+      "default": "Publication report – PDF"
+    },
+    "report_pdf": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["files"]
+    },
+    "executive_summary_label": {
+      "type": "string",
+      "default": "Executive summary"
+    },
+    "executive_summary_file": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["files"]
+    },
+    "data_tables_label": {
+      "type": "string",
+      "default": "Data tables – CSV"
+    },
+    "data_tables_csv": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["files"]
     }
   }
 }

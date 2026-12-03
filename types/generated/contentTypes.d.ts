@@ -650,8 +650,14 @@ export interface ApiGlobalSettingGlobalSetting extends Struct.SingleTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    data_tables_csv: Schema.Attribute.Media<'files'>;
+    data_tables_label: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Data tables \u2013 CSV'>;
     draft_banner_text: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Draft 1 for HNSA review \u00B7 wireframe layout and content only, not the final design \u00B7 [brackets] = content to come from partners'>;
+    executive_summary_file: Schema.Attribute.Media<'files'>;
+    executive_summary_label: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Executive summary'>;
     footer_tagline: Schema.Attribute.Text &
       Schema.Attribute.DefaultTo<"HomeNet South Asia shares evidence from HomeNet South Asia's work with women home-based workers in India and Nepal.">;
     get_help_label: Schema.Attribute.String &
@@ -670,6 +676,14 @@ export interface ApiGlobalSettingGlobalSetting extends Struct.SingleTypeSchema {
       Schema.Attribute.DefaultTo<'Quick exit \u00D7'>;
     quick_exit_url: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'https://www.google.com'>;
+    report_cover: Schema.Attribute.Media<'images'>;
+    report_description: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'The complete evaluation report, a descriptive summary and data tables.'>;
+    report_pdf: Schema.Attribute.Media<'files'>;
+    report_pdf_label: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Publication report \u2013 PDF'>;
+    report_title: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Full report & data'>;
     show_draft_banner: Schema.Attribute.Boolean &
       Schema.Attribute.DefaultTo<true>;
     site_name: Schema.Attribute.String &
