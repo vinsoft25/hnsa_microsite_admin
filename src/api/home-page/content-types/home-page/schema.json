@@ -96,6 +96,11 @@
                                                   "type":  "text",
                                                   "default":  "Seven partners, five locations. A different way of reaching women at home and at work."
                                               },
+                       "partner_map_image":  {
+                                                 "type":  "media",
+                                                 "multiple":  false,
+                                                 "allowedTypes":  ["images"]
+                                             },
                        "voices_heading":  {
                                               "type":  "string",
                                               "default":  "Voices from the field"
