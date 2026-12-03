@@ -727,6 +727,7 @@ export interface ApiHomePageHomePage extends Struct.SingleTypeSchema {
     >;
     partner_heading: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Partner approaches'>;
+    partner_map_image: Schema.Attribute.Media<'images'>;
     partner_subheading: Schema.Attribute.Text &
       Schema.Attribute.DefaultTo<'Seven partners, five locations. A different way of reaching women at home and at work.'>;
     pathways_heading: Schema.Attribute.String &
