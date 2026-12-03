@@ -747,6 +747,7 @@ export interface ApiHomePageHomePage extends Struct.SingleTypeSchema {
       Schema.Attribute.DefaultTo<'Voices from the field'>;
     voices_subheading: Schema.Attribute.Text &
       Schema.Attribute.DefaultTo<'In their own words: women home-based workers on what changed for them, at home and at work.'>;
+    who_cards: Schema.Attribute.Component<'home.action-card', true>;
     who_heading: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Who is this for?'>;
   };

@@ -124,7 +124,7 @@ export default {
         const homeDoc = strapi.documents('api::home-page.home-page');
         const existingHome = await homeDoc.findFirst({
           locale: 'en',
-          populate: ['evidence_cards'],
+          populate: ['evidence_cards', 'who_cards'],
         });
         const defaultEvidenceCards = [
           {
@@ -147,15 +147,47 @@ export default {
           },
         ];
 
-        if (existingHome && (!existingHome.evidence_cards || existingHome.evidence_cards.length === 0)) {
-          await homeDoc.update({
-            documentId: existingHome.documentId,
-            locale: 'en',
-            status: 'published',
-            data: {
-              evidence_cards: defaultEvidenceCards,
-            },
-          });
+        const defaultWhoCards = [
+          {
+            title: 'Donors & funders',
+            description: 'Find out what works and the return on investment.',
+            link_label: 'Pathways & Findings →',
+            link_url: '/findings',
+          },
+          {
+            title: 'Network members',
+            description: 'See how partners used collective approaches.',
+            link_label: 'Partner Approaches →',
+            link_url: '/approaches',
+          },
+          {
+            title: 'Researchers',
+            description: 'Get the full methodology, data tables and report.',
+            link_label: 'About the Study →',
+            link_url: '/about',
+          },
+          {
+            title: 'Master trainers',
+            description: 'Download training guides and partner materials.',
+            link_label: 'Partner materials →',
+            link_url: '/approaches',
+          },
+        ];
+
+        if (existingHome) {
+          const needsEvidence = !existingHome.evidence_cards || existingHome.evidence_cards.length === 0;
+          const needsWho = !existingHome.who_cards || existingHome.who_cards.length === 0;
+          if (needsEvidence || needsWho) {
+            await homeDoc.update({
+              documentId: existingHome.documentId,
+              locale: 'en',
+              status: 'published',
+              data: {
+                ...(needsEvidence ? { evidence_cards: defaultEvidenceCards } : {}),
+                ...(needsWho ? { who_cards: defaultWhoCards } : {}),
+              },
+            });
+          }
         }
       } catch (homeSeedErr) {
         strapi.log.warn('Could not seed Home Page evidence_cards:', homeSeedErr);
