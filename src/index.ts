@@ -13,6 +13,8 @@ const PUBLIC_READ_ACTIONS = [
   'api::policy.policy.findOne',
   'api::what-work.what-work.find',
   'api::what-work.what-work.findOne',
+  'api::recommendation.recommendation.find',
+  'api::recommendation.recommendation.findOne',
   'api::home-page.home-page.find',
   'api::about-page.about-page.find',
   'api::global-setting.global-setting.find',
@@ -115,6 +117,48 @@ export default {
         }
       } catch (seedErr) {
         strapi.log.warn('Could not seed default Global Settings:', seedErr);
+      }
+
+      // Seed default Home Page evidence_cards if empty
+      try {
+        const homeDoc = strapi.documents('api::home-page.home-page');
+        const existingHome = await homeDoc.findFirst({
+          locale: 'en',
+          populate: ['evidence_cards'],
+        });
+        const defaultEvidenceCards = [
+          {
+            title: 'What Works',
+            description: 'Strategies that made home and work safer across seven partners.',
+            link_label: 'Read what works →',
+            link_url: '/findings/what-works',
+          },
+          {
+            title: 'Policies',
+            description: 'Policy briefs for governments, brands and supply chains, and donors.',
+            link_label: 'Download the briefs →',
+            link_url: '/stories#policies',
+          },
+          {
+            title: 'Key Recommendations',
+            description: 'What key groups need to do, grouped by who needs to act.',
+            link_label: 'See the recommendations →',
+            link_url: '/findings/recommendations',
+          },
+        ];
+
+        if (existingHome && (!existingHome.evidence_cards || existingHome.evidence_cards.length === 0)) {
+          await homeDoc.update({
+            documentId: existingHome.documentId,
+            locale: 'en',
+            status: 'published',
+            data: {
+              evidence_cards: defaultEvidenceCards,
+            },
+          });
+        }
+      } catch (homeSeedErr) {
+        strapi.log.warn('Could not seed Home Page evidence_cards:', homeSeedErr);
       }
     } catch (err) {
       strapi.log.warn('Could not auto-configure public permissions:', err);

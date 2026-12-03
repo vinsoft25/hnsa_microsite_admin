@@ -700,6 +700,7 @@ export interface ApiHomePageHomePage extends Struct.SingleTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    evidence_cards: Schema.Attribute.Component<'home.action-card', true>;
     evidence_heading: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'From evidence to action'>;
     hero_cta_primary_label: Schema.Attribute.String &
@@ -871,6 +872,45 @@ export interface ApiPolicyPolicy extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiRecommendationRecommendation
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'recommendations';
+  info: {
+    description: 'Key recommendations grouped by audience';
+    displayName: 'Recommendation';
+    pluralName: 'recommendations';
+    singularName: 'recommendation';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  pluginOptions: {
+    i18n: {
+      localized: true;
+    };
+  };
+  attributes: {
+    audience: Schema.Attribute.Enumeration<
+      ['governments', 'brands_supply_chains', 'donors_funders', 'network_ngos']
+    > &
+      Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::recommendation.recommendation'
+    >;
+    order: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<1>;
+    publishedAt: Schema.Attribute.DateTime;
+    text: Schema.Attribute.Text & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiStoryStory extends Struct.CollectionTypeSchema {
   collectionName: 'stories';
   info: {
@@ -939,6 +979,8 @@ export interface ApiWhatWorkWhatWork extends Struct.CollectionTypeSchema {
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     description: Schema.Attribute.Text;
+    item_type: Schema.Attribute.Enumeration<['strategy', 'barrier']> &
+      Schema.Attribute.DefaultTo<'strategy'>;
     learn_in_pathways: Schema.Attribute.String;
     locale: Schema.Attribute.String;
     localizations: Schema.Attribute.Relation<
@@ -1499,6 +1541,7 @@ declare module '@strapi/strapi' {
       'api::page.page': ApiPagePage;
       'api::partner.partner': ApiPartnerPartner;
       'api::policy.policy': ApiPolicyPolicy;
+      'api::recommendation.recommendation': ApiRecommendationRecommendation;
       'api::story.story': ApiStoryStory;
       'api::what-work.what-work': ApiWhatWorkWhatWork;
       'plugin::content-releases.release': PluginContentReleasesRelease;
