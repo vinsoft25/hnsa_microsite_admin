@@ -19,7 +19,9 @@ jobs:
           script: |
             export PATH=/home/crmuser/.nvm/versions/node/v22.23.5/bin:$PATH
             cd /Applications/hnsa/admin
-            git pull origin ${{ github.ref_name }}
-            npm install
+            git fetch origin
+            git reset --hard origin/${{ github.ref_name }}
+            rm -rf node_modules dist build .strapi
+            npm ci
             npm run build
             pm2 restart hnsa-admin
