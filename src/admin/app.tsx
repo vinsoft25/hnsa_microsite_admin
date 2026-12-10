@@ -9,6 +9,9 @@ export default {
     menu: {
       logo: AuthLogo,
     },
+    head: {
+      favicon: AuthLogo,
+    },
     translations: {
       en: {
         'Auth.form.welcome.title': 'Welcome to HNSA!',
@@ -22,5 +25,22 @@ export default {
     tutorials: false,
     notifications: { releases: false },
   },
-  bootstrap(_app: StrapiApp) {},
+  bootstrap(_app: StrapiApp) {
+    if (typeof document !== 'undefined') {
+      const replaceBrandTitle = () => {
+        if (document.title.includes('Strapi')) {
+          document.title = document.title.replace(/Strapi/g, 'HNSA');
+        }
+      };
+      replaceBrandTitle();
+      const titleEl = document.querySelector('title');
+      if (titleEl) {
+        new MutationObserver(replaceBrandTitle).observe(titleEl, {
+          childList: true,
+          characterData: true,
+          subtree: true,
+        });
+      }
+    }
+  },
 };
