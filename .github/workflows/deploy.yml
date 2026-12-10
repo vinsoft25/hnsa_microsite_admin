@@ -1,0 +1,25 @@
+name: Deploy HNSA Admin
+
+on:
+  push:
+    branches:
+      - rahman
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to CRMVM via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            export PATH=/home/crmuser/.nvm/versions/node/v22.23.5/bin:$PATH
+            cd /Applications/hnsa/admin
+            git pull origin ${{ github.ref_name }}
+            npm install
+            npm run build
+            pm2 restart hnsa-admin
